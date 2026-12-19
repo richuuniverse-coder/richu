@@ -1,0 +1,140 @@
+/* ==========================================================================
+   STAGE4-ADMIN.CSS — Separate Private Administrator Studio (/admin)
+   Strictly dark midnight/navy/violet aesthetic — zero public signup UI.
+   ========================================================================== */
+
+.admin-login-wrap {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.admin-login-card {
+  width: min(100%, 440px);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-shell {
+  position: relative;
+  z-index: var(--z-content);
+  max-width: 1380px;
+  margin-inline: auto;
+  padding: 1.5rem clamp(1rem, 3vw, 2rem) 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 1rem;
+}
+
+.admin-stat {
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.admin-stat__num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 0.75rem;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  font-size: var(--text-body-sm);
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.admin-table th {
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.admin-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-badge {
+  display: inline-flex;
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--hairline);
+}
+
+.admin-badge--pub { color: #54D6E8; border-color: rgba(84, 214, 232, 0.4); background: rgba(84, 214, 232, 0.10); }
+.admin-badge--draft { color: #F5C76B; border-color: rgba(245, 199, 107, 0.4); background: rgba(245, 199, 107, 0.10); }
+.admin-badge--rej { color: #FF6B8B; border-color: rgba(255, 107, 139, 0.4); background: rgba(255, 107, 139, 0.10); }
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.admin-form-grid .span-all {
+  grid-column: 1 / -1;
+}
+
+.admin-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: var(--text-body-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.admin-switch input {
+  width: 17px;
+  height: 17px;
+  accent-color: #7657E8;
+}
+
+@media (max-width: 720px) {
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

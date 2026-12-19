@@ -1,0 +1,217 @@
+﻿/* ==========================================================================
+   STAGE4-THEME.CSS — New Brand Identity for Stage 04 & /admin
+   Midnight / Deep Navy / Electric Violet / Electric Blue / Cyan / Soft White
+   Zero green dominance on all Stage 04 views.
+   ========================================================================== */
+
+:root[data-theme-scope="stage4"] {
+  color-scheme: dark;
+
+  /* Brand Constants */
+  --s4-midnight: #0B1020;
+  --s4-navy: #11172A;
+  --s4-elevated: #171D35;
+  --s4-secondary: #202945;
+  --s4-violet: #7657E8;
+  --s4-violet-bright: #967CFF;
+  --s4-blue: #3985FF;
+  --s4-cyan: #54D6E8;
+  --s4-white: #F4F5FF;
+
+  /* Override shared Stage 01 tokens seamlessly inside Stage 04 scope */
+  --bg-deep: #0B1020;
+  --bg-shadow: #11172A;
+  --bg-elevated: rgba(23, 29, 53, 0.72);
+  --bg-overlay: rgba(6, 9, 18, 0.72);
+
+  --text-primary: #F4F5FF;
+  --text-secondary: #A5AEC7;
+  --text-muted: #747F9C;
+  --text-inverse: #0B1020;
+
+  --accent-primary: #967CFF;
+  --accent-secondary: #7657E8;
+  --accent-soft: #C7BBFF;
+  --accent-nature: #3985FF;
+  --accent-deep: #202945;
+  --color-success: #54D6E8;
+  --color-warning: #F5C76B;
+  --color-error: #FF6B8B;
+
+  --glass-bg: rgba(255, 255, 255, 0.045);
+  --glass-bg-strong: rgba(17, 23, 42, 0.78);
+  --glass-bg-hover: rgba(255, 255, 255, 0.08);
+  --glass-bg-fallback: rgba(17, 23, 42, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-border-strong: rgba(150, 124, 255, 0.42);
+  --glass-highlight: rgba(255, 255, 255, 0.16);
+  --glass-inner-top: rgba(255, 255, 255, 0.10);
+  --glass-inner-bottom: rgba(84, 214, 232, 0.05);
+
+  --hairline: rgba(244, 245, 255, 0.09);
+  --hairline-strong: rgba(150, 124, 255, 0.34);
+
+  --shadow-sm: 0 6px 20px rgba(4, 7, 16, 0.36);
+  --shadow-md: 0 16px 42px rgba(4, 7, 16, 0.48);
+  --shadow-lg: 0 28px 80px rgba(2, 4, 12, 0.65);
+
+  --glow-sm: 0 0 18px rgba(118, 87, 232, 0.28);
+  --glow-md: 0 0 36px rgba(57, 133, 255, 0.24);
+  --glow-lg: 0 0 70px rgba(118, 87, 232, 0.22);
+
+  --pointer-glow: rgba(150, 124, 255, 0.16);
+  --focus-ring: #967CFF;
+  --selection-bg: rgba(118, 87, 232, 0.36);
+  --selection-fg: #F4F5FF;
+
+  --btn-primary-bg: linear-gradient(135deg, #7657E8 0%, #3985FF 100%);
+  --btn-primary-bg-hover: linear-gradient(135deg, #8A6DF5 0%, #5298FF 100%);
+  --btn-primary-border: rgba(150, 124, 255, 0.56);
+  --btn-primary-fg: #F4F5FF;
+}
+
+/* Light Mode — Crisp Pearl-Indigo Daylight Variant */
+:root[data-theme-scope="stage4"][data-theme="light"] {
+  color-scheme: light;
+
+  --bg-deep: #F1F3FC;
+  --bg-shadow: #E4E8F7;
+  --bg-elevated: rgba(255, 255, 255, 0.78);
+  --bg-overlay: rgba(17, 23, 42, 0.42);
+
+  --text-primary: #0F152A;
+  --text-secondary: #394261;
+  --text-muted: #5C678A;
+  --text-inverse: #F4F5FF;
+
+  --accent-primary: #5D3FD3;
+  --accent-secondary: #7657E8;
+  --accent-soft: #4328A8;
+  --accent-nature: #226CE0;
+  --color-success: #0C9BB0;
+
+  --glass-bg: rgba(255, 255, 255, 0.64);
+  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-bg-hover: rgba(255, 255, 255, 0.94);
+  --glass-bg-fallback: rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(17, 23, 42, 0.11);
+  --glass-border-strong: rgba(93, 63, 211, 0.40);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-inner-top: rgba(255, 255, 255, 0.92);
+  --glass-inner-bottom: rgba(118, 87, 232, 0.05);
+
+  --hairline: rgba(17, 23, 42, 0.11);
+  --hairline-strong: rgba(93, 63, 211, 0.32);
+
+  --shadow-sm: 0 6px 20px rgba(17, 23, 42, 0.07);
+  --shadow-md: 0 14px 36px rgba(17, 23, 42, 0.10);
+  --shadow-lg: 0 24px 64px rgba(17, 23, 42, 0.14);
+
+  --glow-sm: 0 0 16px rgba(118, 87, 232, 0.18);
+  --glow-md: 0 0 28px rgba(57, 133, 255, 0.16);
+  --pointer-glow: rgba(118, 87, 232, 0.10);
+  --focus-ring: #5D3FD3;
+  --selection-bg: rgba(118, 87, 232, 0.22);
+  --selection-fg: #0F152A;
+
+  --btn-primary-bg: linear-gradient(135deg, #5D3FD3 0%, #2571E8 100%);
+  --btn-primary-bg-hover: linear-gradient(135deg, #6E50E6 0%, #3985FF 100%);
+  --btn-primary-border: rgba(93, 63, 211, 0.6);
+  --btn-primary-fg: #FFFFFF;
+}
+
+/* Violet / Blue / Cyan Atmospheric Backdrop */
+.s4-body {
+  min-height: 100svh;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  position: relative;
+  overflow-x: clip;
+}
+
+.s4-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 64% 48% at 14% 0%, rgba(118, 87, 232, 0.22), transparent 62%),
+    radial-gradient(ellipse 52% 42% at 86% 8%, rgba(57, 133, 255, 0.16), transparent 58%),
+    radial-gradient(ellipse 46% 36% at 50% 96%, rgba(84, 214, 232, 0.10), transparent 64%),
+    #0B1020;
+  transition: background var(--duration-theme) var(--ease-silk);
+}
+
+:root[data-theme-scope="stage4"][data-theme="light"] .s4-backdrop {
+  background:
+    radial-gradient(ellipse 64% 48% at 14% 0%, rgba(118, 87, 232, 0.11), transparent 62%),
+    radial-gradient(ellipse 52% 42% at 86% 10%, rgba(57, 133, 255, 0.11), transparent 58%),
+    radial-gradient(ellipse 46% 36% at 50% 96%, rgba(84, 214, 232, 0.12), transparent 64%),
+    #F1F3FC;
+}
+
+/* Accent text gradient strictly violet → cyan */
+.s4-accent-text {
+  background: linear-gradient(120deg, #967CFF 0%, #54D6E8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme-scope="stage4"][data-theme="light"] .s4-accent-text {
+  background: linear-gradient(120deg, #5D3FD3 0%, #1F77D6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle active overrides inside Stage 04 so zero legacy green leaks */
+:root[data-theme-scope="stage4"] .glass-button--primary {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+  color: var(--btn-primary-fg);
+}
+
+:root[data-theme-scope="stage4"] .glass-button--primary:hover {
+  background: var(--btn-primary-bg-hover);
+  border-color: var(--accent-primary);
+}
+
+:root[data-theme-scope="stage4"] .glass-button[aria-pressed="true"],
+:root[data-theme-scope="stage4"] .glass-button.is-active,
+:root[data-theme-scope="stage4"] .filter-chip.is-active,
+:root[data-theme-scope="stage4"] .sidebar-link.is-active,
+:root[data-theme-scope="stage4"] .like-btn.is-liked {
+  background: rgba(118, 87, 232, 0.16);
+  border-color: rgba(150, 124, 255, 0.45);
+  color: var(--accent-primary);
+}
+
+:root[data-theme-scope="stage4"] .status-dot,
+:root[data-theme-scope="stage4"] .toast__dot {
+  background: var(--s4-cyan);
+  box-shadow: 0 0 10px var(--s4-cyan);
+}
+
+:root[data-theme-scope="stage4"] .glass-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(118, 87, 232, 0.22), var(--glow-sm);
+}
+
+:root[data-theme-scope="stage4"] .new-badge {
+  background: rgba(17, 23, 42, 0.86);
+  color: #54D6E8;
+  border-color: rgba(84, 214, 232, 0.42);
+}
+
+:root[data-theme-scope="stage4"] .brand-mark path {
+  fill: #967CFF;
+}
+
+:root[data-theme-scope="stage4"] .brand-mark circle {
+  fill: #54D6E8;
+}
+
+:root[data-theme-scope="stage4"] .theme-icon--moon {
+  color: #C7BBFF;
+}

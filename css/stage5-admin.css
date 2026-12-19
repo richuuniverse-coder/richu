@@ -1,0 +1,288 @@
+/* ==========================================================================
+   STAGE5-ADMIN.CSS — Complete Private Admin Control Center Styling
+   Strictly Midnight Navy / Deep Navy / Panel / Electric Violet / Blue / Cyan
+   Zero green dominance. Zero public signup controls.
+   ========================================================================== */
+
+.adm-layout {
+  position: relative;
+  z-index: var(--z-content);
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100svh;
+}
+
+.adm-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow-y: auto;
+  padding: 1.15rem 0.85rem;
+  border-right: 1px solid rgba(244, 245, 255, 0.08);
+  background: rgba(11, 16, 32, 0.88);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.adm-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.35rem 0.65rem 0.85rem;
+  border-bottom: 1px solid rgba(244, 245, 255, 0.08);
+}
+
+.adm-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.adm-nav-group__label {
+  padding: 0 0.75rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #747F9C;
+}
+
+.adm-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0.42rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #A5AEC7;
+  text-align: left;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.adm-nav-btn:hover {
+  color: #F4F5FF;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.adm-nav-btn.is-active {
+  color: #F4F5FF;
+  background: linear-gradient(90deg, rgba(118, 87, 232, 0.28), rgba(57, 133, 255, 0.12));
+  box-shadow: inset 2px 0 0 #967CFF;
+}
+
+.adm-main-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.adm-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 64px;
+  padding-inline: clamp(1rem, 2.5vw, 2rem);
+  border-bottom: 1px solid rgba(244, 245, 255, 0.08);
+  background: rgba(17, 23, 42, 0.84);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.adm-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.adm-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.adm-content {
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1rem, 2.5vw, 2rem) 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 1380px;
+  width: 100%;
+}
+
+/* Login Screen */
+.adm-login-page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.adm-login-card {
+  width: min(100%, 440px);
+  border-radius: 22px;
+  padding: clamp(1.35rem, 2.8vw, 1.85rem);
+  background: rgba(17, 23, 42, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 30px 90px rgba(2, 4, 12, 0.68), 0 0 60px rgba(118, 87, 232, 0.14);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.adm-pw-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.adm-pw-toggle {
+  position: absolute;
+  right: 0.55rem;
+  min-height: 32px;
+  padding: 0 0.55rem;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  color: #A5AEC7;
+}
+
+.adm-pw-toggle:hover {
+  color: #F4F5FF;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Upload Dropzone & Queue */
+.adm-dropzone {
+  border: 1.5px dashed rgba(150, 124, 255, 0.48);
+  border-radius: 18px;
+  padding: clamp(2rem, 4vw, 3rem) 1.5rem;
+  text-align: center;
+  background: radial-gradient(circle at 50% 0%, rgba(118, 87, 232, 0.14), transparent 72%), rgba(23, 29, 53, 0.55);
+  transition: border-color 180ms ease, background-color 180ms ease;
+  cursor: pointer;
+}
+
+.adm-dropzone.is-dragover {
+  border-color: #54D6E8;
+  background: radial-gradient(circle at 50% 0%, rgba(84, 214, 232, 0.22), transparent 72%), rgba(32, 41, 69, 0.78);
+}
+
+.adm-upload-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.45rem 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(23, 29, 53, 0.7);
+}
+
+.adm-progress-track {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.adm-progress-bar {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #7657E8, #3985FF, #54D6E8);
+  transition: width 160ms linear;
+}
+
+/* Cards & Grids */
+.adm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 1rem;
+}
+
+.adm-kpi {
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(23, 29, 53, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.adm-kpi__val {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: #F4F5FF;
+}
+
+.adm-kpi__val--muted {
+  font-size: 1.1rem;
+  color: #747F9C;
+}
+
+.adm-mobile-btn {
+  display: none;
+}
+
+.adm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(6, 9, 18, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.adm-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 960px) {
+  .adm-layout {
+    grid-template-columns: 1fr;
+  }
+  .adm-mobile-btn {
+    display: inline-flex;
+  }
+  .adm-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(278px, 84vw);
+    z-index: 70;
+    transform: translateX(-104%);
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .adm-sidebar.is-open {
+    transform: translateX(0);
+  }
+}
+
+/* Preview Canvas for 3D Model Manager */
+.adm-model-viewer {
+  width: 100%;
+  height: 290px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0B1020;
+  overflow: hidden;
+  position: relative;
+}

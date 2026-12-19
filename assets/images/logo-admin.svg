@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" fill="none">
+  <rect width="54" height="54" x="5" y="5" rx="13" fill="#171D35"/>
+  <rect x="6" y="6" width="52" height="52" rx="12" stroke="#7657E8" stroke-opacity="0.7" stroke-width="1.5"/>
+  <path d="M32 16l13 7.5v15L32 46l-13-7.5v-15L32 16z" stroke="#54D6E8" stroke-width="1.8"/>
+  <circle cx="32" cy="31" r="4.5" fill="#967CFF"/>
+  <text x="74" y="32" fill="#F4F5FF" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="3.2">RICHU</text>
+  <text x="75" y="48" fill="#54D6E8" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="4">CONTROL</text>
+</svg>

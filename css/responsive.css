@@ -1,0 +1,166 @@
+/* ==========================================================================
+   RESPONSIVE.CSS — Multi-Breakpoint Refinement
+   Breakpoints:
+     Large Desktop:  >= 1440px
+     Standard/Laptop: 1024px – 1439px
+     Tablet:          768px – 1023px
+     Mobile:          480px – 767px
+     Small Mobile:    < 480px
+   ========================================================================== */
+
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 1320px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .pillar-row {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+
+  .pillar-row__desc {
+    grid-column: 2 / -1;
+  }
+
+  .span-7,
+  .span-5,
+  .span-6 {
+    grid-column: span 12;
+  }
+
+  .type-row {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+
+  .type-row__spec {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 820px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .font-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .site-header {
+    top: 0.7rem;
+    padding-inline: 0.85rem;
+  }
+
+  .site-header .glass-navigation {
+    padding: 0.4rem 0.48rem 0.4rem 0.9rem;
+  }
+
+  .hero {
+    padding-top: 6rem;
+    min-height: 100svh;
+  }
+
+  .hero__title {
+    max-width: 12ch;
+  }
+
+  .hero__actions {
+    width: 100%;
+  }
+
+  .hero__actions .glass-button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .pillar-row {
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem 1rem;
+  }
+
+  .pillar-row__index {
+    grid-column: 1;
+  }
+
+  .pillar-row__status {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .pillar-row__title,
+  .pillar-row__desc {
+    grid-column: 1 / -1;
+  }
+
+  .type-row {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .swatch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .swatch__chip {
+    height: 62px;
+  }
+
+  .toast-region {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 399px) {
+  .brand-wordmark {
+    font-size: 0.84rem;
+    letter-spacing: 0.14em;
+  }
+
+  .camera-preset-btn {
+    padding: 0.34rem 0.68rem;
+    font-size: 0.72rem;
+  }
+
+  .swatch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Disable subtle hover lifts on touch-only devices */
+@media (hover: none) {
+  .glass-card:hover,
+  .swatch:hover {
+    transform: none;
+  }
+
+  .cursor-ring {
+    display: none !important;
+  }
+}

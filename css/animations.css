@@ -1,0 +1,249 @@
+﻿/* ==========================================================================
+   ANIMATIONS.CSS — Signature Motion Primitives & Theme Icon Choreography
+   ========================================================================== */
+
+/* Reveal states (progressively enhanced by JS/GSAP; visible without JS) */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--duration-slow) var(--ease-expo),
+    transform var(--duration-slow) var(--ease-expo);
+}
+
+/* Smooth scroll cue pulse */
+@keyframes scroll-drift {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+.scroll-cue-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, var(--accent-primary), transparent);
+  animation: scroll-drift 2.6s var(--ease-silk) infinite;
+}
+
+/* Ambient status beacon dot */
+@keyframes beacon-breathe {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 10px var(--accent-primary);
+  animation: beacon-breathe 3.2s var(--ease-silk) infinite;
+}
+
+/* Theme Toggle Celestial Icon Animation */
+.theme-toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.theme-icon-wrap {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.theme-icon {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transition:
+    transform var(--duration-slow) var(--ease-spring),
+    opacity var(--duration-base) var(--ease-standard);
+}
+
+/* Default Dark Mode: show glowing Moon, hide Sun */
+.theme-icon--moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+  color: var(--accent-soft);
+}
+
+.theme-icon--sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.45);
+  color: #B47812;
+}
+
+/* Light Mode: show radiant Sun, hide Moon */
+:root[data-theme="light"] .theme-icon--moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.45);
+}
+
+:root[data-theme="light"] .theme-icon--sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* Motion Curve Specimen Tracks */
+.motion-track-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 14px var(--accent-primary);
+  transform: translateX(0);
+}
+
+.motion-track.is-running .motion-track-dot--expo {
+  animation: track-slide 1150ms var(--ease-expo) forwards;
+}
+
+.motion-track.is-running .motion-track-dot--silk {
+  animation: track-slide 1150ms var(--ease-silk) forwards;
+}
+
+.motion-track.is-running .motion-track-dot--spring {
+  animation: track-slide 1150ms var(--ease-spring) forwards;
+}
+
+@keyframes track-slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(var(--track-distance, 260px) - 12px)); }
+}
+
+/* Toast notification */
+.toast {
+  transform: translateY(14px) scale(0.97);
+  opacity: 0;
+  transition:
+    transform var(--duration-fast) var(--ease-expo),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.toast.is-visible {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Subtle custom cursor ring (desktop fine-pointer only) */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(150,124,255, 0.42);
+  pointer-events: none;
+  z-index: var(--z-toast);
+  transform: translate(-50%, -50%) scale(0.75);
+  opacity: 0;
+  transition:
+    width var(--duration-fast) var(--ease-standard),
+    height var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+  mix-blend-mode: screen;
+}
+
+:root[data-theme="light"] .cursor-ring {
+  border-color: rgba(20, 110, 60, 0.45);
+  mix-blend-mode: normal;
+}
+
+.cursor-ring.is-visible {
+  opacity: 0.72;
+}
+
+.cursor-ring.is-interactive {
+  width: 46px;
+  height: 46px;
+  border-color: var(--accent-primary);
+  background: rgba(150,124,255, 0.08);
+  opacity: 0.95;
+}
+
+/* Zen / Inspect Atmosphere mode fades UI gracefully */
+body.is-atmosphere-mode .site-main,
+body.is-atmosphere-mode .site-footer {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+body.is-atmosphere-mode .site-header {
+  opacity: 0.88;
+}
+
+.atmosphere-exit-pill {
+  position: fixed;
+  bottom: clamp(1.5rem, 4vw, 2.5rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: var(--z-hud);
+  opacity: 0;
+  pointer-events: none;
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border-strong);
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-expo);
+}
+
+body.is-atmosphere-mode .atmosphere-exit-pill {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Fallback CSS subtle celestial glow shimmer */
+@keyframes fallback-glow-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.82; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+/* Reduced motion & user Calm Motion override */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cursor-ring {
+    display: none !important;
+  }
+}
+
+:root[data-motion="calm"] .scroll-cue-line,
+:root[data-motion="calm"] .status-dot {
+  animation: none !important;
+}
+
+:root[data-motion="calm"] .cursor-ring {
+  display: none !important;
+}

@@ -1,0 +1,96 @@
+/* ==========================================================================
+   HOMEPAGE-RESPONSIVE.CSS — Desktop, Tablet & Mobile Refinements
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .experience-rail {
+    display: none;
+  }
+
+  .home-nav__links {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .dimensions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .scene {
+    min-height: 92svh;
+    padding-block: clamp(4.5rem, 9vh, 6.5rem);
+  }
+
+  .scene-awakening {
+    min-height: 100svh;
+    padding-top: 6rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .awakening-title {
+    max-width: 11ch;
+  }
+
+  .awakening-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .awakening-actions .glass-button {
+    width: 100%;
+  }
+
+  .dimensions-grid,
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Disable 3D card tilt on touch mobile for comfort */
+  .dimension-card {
+    transform: none !important;
+  }
+
+  .dimension-stage {
+    height: 142px;
+  }
+
+  .portal-content {
+    padding-inline: var(--space-4);
+  }
+
+  .portal-continue-btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .home-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .home-header {
+    padding-inline: 0.75rem;
+  }
+
+  .home-nav {
+    padding: 0.36rem 0.42rem 0.36rem 0.85rem;
+  }
+
+  .awakening-title {
+    font-size: clamp(2.3rem, 11vw, 3.1rem);
+  }
+}
+
+@media (hover: none) {
+  .dimension-card {
+    transform: none !important;
+  }
+}

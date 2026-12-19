@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-theme-scope="stage4">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore mesmerizing HTML, CSS, JavaScript, and 3D animations built with motion and precision." />
+  <meta name="theme-color" content="#0B1020" />
+  <title>RICHU UNIVERSE — Explore the World of Motion</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('platform-theme');
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/reset.css" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/typography.css" />
+  <link rel="stylesheet" href="/css/glassmorphism.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/stage4-theme.css" />
+  <link rel="stylesheet" href="/css/stage4-library.css" />
+  <link rel="stylesheet" href="/css/richu-final.css" />
+</head>
+<body class="s4-body">
+  <div class="s4-backdrop" aria-hidden="true"></div>
+
+  <!-- Public Navigation (ZERO admin links, ZERO signup buttons) -->
+  <header class="s4-header">
+    <div class="s4-header__inner">
+      <a href="/explore/" class="brand-lockup" aria-label="Return to Dashboard">
+        <img src="/assets/images/logo-icon.svg" alt="" class="ru-logo-icon" />
+        <span class="brand-wordmark">RICHU UNIVERSE</span>
+      </a>
+
+      <nav class="s4-nav-links" aria-label="Library navigation">
+        <a class="s4-nav-link" href="/">Home</a>
+        <a class="s4-nav-link" href="/explore/">Explore</a>
+        <a class="s4-nav-link is-active" href="/animations/" aria-current="page">Animations</a>
+        <a class="s4-nav-link" href="/websites/">Websites</a>
+        <a class="s4-nav-link" href="/3d-models/">3D Models</a>
+        <a class="s4-nav-link" href="/games/">Web Games</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="glass-button glass-button--icon theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
+          <span class="theme-icon-wrap" aria-hidden="true">
+            <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+            <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.55 1.55M17.55 17.55l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.55-1.55M17.55 6.45l1.55-1.55"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="s4-main">
+    <!-- Honest Setup Warning (Shown ONLY while Supabase placeholders remain) -->
+    <div class="s4-setup-banner" role="status" data-setup-banner hidden>
+      <div>
+        <strong>Supabase Setup Needed:</strong> Showing local demo fallback catalog. Insert your public project keys in <code>js/services/supabase-config.js</code> and run SQL migrations in <code>supabase/migrations/</code> to connect live database, storage, likes, and moderated comments.
+      </div>
+    </div>
+
+    <!-- Library Hero -->
+    <section class="s4-hero" aria-label="Animation library introduction">
+      <div class="s4-hero__copy">
+        <div class="hero__badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="type-micro">THE CREATIVE COLLECTION</span>
+        </div>
+        <h1 class="type-display-lg">
+          EXPLORE THE WORLD OF <span class="s4-accent-text">MOTION.</span>
+        </h1>
+        <p class="type-body-lg" style="max-width:52ch;">
+          Discover mesmerizing animations, creative experiments and interactive experiences built with HTML, CSS and JavaScript.
+        </p>
+      </div>
+      <div class="s4-hero__art" aria-hidden="true">
+        <div class="s4-orbit-ring"></div>
+        <div class="s4-orbit-ring s4-orbit-ring--b"></div>
+        <div class="s4-orbit-core"></div>
+      </div>
+    </section>
+
+    <!-- Dynamic Category Navigation Ribbon -->
+    <div class="s4-cat-ribbon" role="tablist" aria-label="Animation categories" data-cat-ribbon>
+      <button type="button" class="s4-cat-pill is-active" data-cat="all">All Animations</button>
+    </div>
+
+    <!-- Search + Technology Filter + Sort -->
+    <div class="s4-toolbar">
+      <div class="s4-toolbar__search" role="search">
+        <svg class="dash-search__icon" style="left:0.95rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input type="search" class="glass-input" placeholder="Search title, tag, technology, slug..." aria-label="Search animations" data-s4-search />
+        <button type="button" class="dash-search__clear" data-s4-search-clear aria-label="Clear search" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="s4-toolbar__controls">
+        <select class="s4-select" aria-label="Filter by technology" data-s4-tech></select>
+        <select class="s4-select" aria-label="Sort animations" data-s4-sort>
+          <option value="newest">Sort: Newest</option>
+          <option value="oldest">Sort: Oldest</option>
+          <option value="most_liked">Sort: Most Liked</option>
+          <option value="most_downloaded">Sort: Most Downloaded</option>
+          <option value="featured">Sort: Featured</option>
+        </select>
+        <span class="type-caption" style="margin-left:0.25rem;" data-result-count></span>
+      </div>
+    </div>
+
+    <!-- Responsive Gallery Grid -->
+    <section aria-label="Animation collection">
+      <div class="s4-grid" data-s4-grid></div>
+    </section>
+
+    <!-- Pagination -->
+    <nav class="s4-pagination" aria-label="Pagination" data-s4-pagination></nav>
+  </main>
+
+  <!-- Quick Preview Modal -->
+  <div id="s4-preview-modal" class="glass-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="s4-pm-title" hidden>
+    <div class="glass-modal preview-modal">
+      <div class="modal-header">
+        <div>
+          <span class="type-micro text-accent" data-modal-meta>Animation</span>
+          <h2 id="s4-pm-title" class="type-h2" style="margin-top:0.25rem;" data-modal-title>Preview</h2>
+        </div>
+        <button type="button" class="glass-button glass-button--icon" data-modal-close aria-label="Close preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="preview-modal__stage" data-modal-stage></div>
+      <div style="display:flex;justify-content:flex-end;gap:0.65rem;flex-wrap:wrap;">
+        <button type="button" class="glass-button" data-modal-close>Close</button>
+        <a href="#" class="glass-button glass-button--primary" data-modal-detail>Open Details &amp; Source →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast" data-s4-toast hidden>
+      <span class="toast__dot" aria-hidden="true"></span>
+      <span data-s4-toast-text>Saved</span>
+    </div>
+  </div>
+
+  <script type="module" src="/js/pages/stage4-library.js"></script>
+</body>
+</html>

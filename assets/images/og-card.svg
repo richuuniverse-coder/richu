@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B1020"/>
+  <circle cx="960" cy="180" r="290" fill="#7657E8" fill-opacity="0.24"/>
+  <circle cx="240" cy="520" r="260" fill="#3985FF" fill-opacity="0.18"/>
+  <circle cx="840" cy="480" r="190" fill="#54D6E8" fill-opacity="0.14"/>
+  <ellipse cx="960" cy="315" rx="150" ry="68" transform="rotate(-22 960 315)" stroke="#54D6E8" stroke-opacity="0.55" stroke-width="3"/>
+  <text x="96" y="250" fill="#54D6E8" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="7">CREATIVE DIGITAL PLATFORM</text>
+  <text x="96" y="352" fill="#F4F5FF" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-size="84" font-weight="600" letter-spacing="-2">RICHU UNIVERSE</text>
+  <text x="96" y="424" fill="#A5AEC7" font-family="Inter, system-ui, sans-serif" font-size="30">Where Creativity Has No Limits.</text>
+</svg>

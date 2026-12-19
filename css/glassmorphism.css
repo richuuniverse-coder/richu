@@ -1,0 +1,337 @@
+﻿/* ==========================================================================
+   GLASSMORPHISM.CSS — Selective Premium Glass Component System
+   Reusable classes:
+     .glass-panel      .glass-card       .glass-button
+     .glass-navigation .glass-modal      .glass-tooltip
+     .glass-input
+   ========================================================================== */
+
+/* Shared specular pointer-light & surface rules */
+.glass-panel,
+.glass-card,
+.glass-navigation,
+.glass-modal {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-inner-top),
+    inset 0 -1px 0 var(--glass-inner-bottom),
+    var(--shadow-md);
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel,
+  .glass-card,
+  .glass-navigation,
+  .glass-modal,
+  .glass-tooltip,
+  .glass-input {
+    -webkit-backdrop-filter: blur(var(--blur-md)) saturate(128%);
+    backdrop-filter: blur(var(--blur-md)) saturate(128%);
+  }
+
+  .glass-modal {
+    -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(135%);
+    backdrop-filter: blur(var(--blur-lg)) saturate(135%);
+  }
+}
+
+/* Fallback when backdrop-filter is unavailable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel,
+  .glass-card,
+  .glass-navigation,
+  .glass-modal,
+  .glass-tooltip,
+  .glass-input {
+    background: var(--glass-bg-fallback);
+  }
+}
+
+/* Subtle pointer-responsive specular sheen (updated via CSS custom vars) */
+[data-spotlight] {
+  isolation: isolate;
+}
+
+[data-spotlight]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--pointer-glow),
+    transparent 62%
+  );
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+[data-spotlight]:hover::before,
+[data-spotlight]:focus-within::before {
+  opacity: 1;
+}
+
+[data-spotlight] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 1. GLASS PANEL — Architectural surface container */
+.glass-panel {
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  background: var(--glass-bg-strong);
+}
+
+/* 2. GLASS CARD — Interactive elevated specimen card */
+.glass-card {
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  background: var(--glass-bg);
+}
+
+.glass-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-strong);
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--shadow-lg),
+    var(--glow-sm);
+}
+
+/* 3. GLASS BUTTON — Accessible interactive control */
+.glass-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.7rem 1.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 var(--glass-inner-top), var(--shadow-sm);
+  -webkit-backdrop-filter: blur(var(--blur-sm));
+  backdrop-filter: blur(var(--blur-sm));
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-spring),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.glass-button:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-strong);
+  transform: translateY(-1.5px);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-md), var(--glow-sm);
+}
+
+.glass-button:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.glass-button[aria-pressed="true"],
+.glass-button.is-active {
+  border-color: var(--glass-border-strong);
+  color: var(--accent-primary);
+  background: rgba(150,124,255, 0.12);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glow-sm);
+}
+
+:root[data-theme="light"] .glass-button[aria-pressed="true"],
+:root[data-theme="light"] .glass-button.is-active {
+  background: rgba(20, 110, 60, 0.12);
+}
+
+.glass-button--primary {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+  color: var(--btn-primary-fg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), var(--shadow-sm), var(--glow-sm);
+}
+
+.glass-button--primary:hover {
+  background: var(--btn-primary-bg-hover);
+  border-color: var(--accent-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-md), var(--glow-md);
+}
+
+:root[data-theme="light"] .glass-button--primary:hover {
+  color: #F4FFF7;
+  border-color: var(--accent-deep);
+}
+
+.glass-button--ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.glass-button--ghost:hover {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  box-shadow: none;
+}
+
+.glass-button--icon {
+  min-width: 44px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+}
+
+.glass-button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* 4. GLASS NAVIGATION — Floating minimal header bar */
+.glass-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0.5rem 0.6rem 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  box-shadow:
+    inset 0 1px 0 var(--glass-inner-top),
+    var(--shadow-md);
+}
+
+/* 5. GLASS MODAL — Overlay dialog surface */
+.glass-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  background: var(--bg-overlay);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-standard);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.glass-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.glass-modal {
+  width: min(100%, 580px);
+  max-height: min(90svh, 780px);
+  overflow-y: auto;
+  border-radius: var(--radius-xl);
+  padding: clamp(1.35rem, 2.4vw, 2rem);
+  background: var(--glass-bg-strong);
+  transform: translateY(18px) scale(0.975);
+  opacity: 0;
+  transition:
+    transform var(--duration-base) var(--ease-expo),
+    opacity var(--duration-base) var(--ease-standard);
+}
+
+.glass-modal-backdrop.is-open .glass-modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* 6. GLASS TOOLTIP — Accessible floating hint */
+.tooltip-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.glass-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  z-index: var(--z-tooltip);
+  padding: 0.48rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-strong);
+  color: var(--text-primary);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: inset 0 1px 0 var(--glass-inner-top), var(--shadow-sm);
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.tooltip-anchor:hover .glass-tooltip,
+.tooltip-anchor:focus-within .glass-tooltip,
+.glass-tooltip.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 7. GLASS INPUT — Translucent accessible form field */
+.glass-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.72rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  font-size: var(--text-body-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.glass-input::placeholder {
+  color: var(--text-muted);
+}
+
+.glass-input:hover {
+  border-color: var(--glass-highlight);
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  background: var(--glass-bg-hover);
+  box-shadow: 0 0 0 3px rgba(150,124,255, 0.16), var(--glow-sm);
+}
+
+:root[data-theme="light"] .glass-input:focus {
+  box-shadow: 0 0 0 3px rgba(20, 110, 60, 0.16);
+}
+
+.glass-input.is-error {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(255, 107, 117, 0.14);
+}

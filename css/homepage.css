@@ -1,0 +1,274 @@
+﻿/* ==========================================================================
+   HOMEPAGE.CSS — Stage 02 Shell, Floating Glass Navigation,
+   Experience Progress Indicator, Back-to-Top & Portal Transition Overlay
+   ========================================================================== */
+
+/* Subtle top scroll hairline */
+.scroll-hairline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: var(--scroll-pct, 0%);
+  z-index: calc(var(--z-nav) + 5);
+  background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary), var(--accent-soft));
+  box-shadow: 0 0 12px var(--accent-primary);
+  pointer-events: none;
+  transition: width 90ms linear;
+}
+
+/* Floating Glass Header */
+.home-header {
+  position: fixed;
+  top: clamp(0.85rem, 2vw, 1.35rem);
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  padding-inline: var(--container-pad-x);
+  pointer-events: none;
+  transition:
+    top var(--duration-base) var(--ease-standard),
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+}
+
+.home-header.is-compact {
+  top: 0.6rem;
+}
+
+.home-nav {
+  max-width: min(1160px, 100%);
+  margin-inline: auto;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.44rem 0.54rem 0.44rem 1.05rem;
+  border-radius: var(--radius-pill);
+  transition:
+    padding var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.home-header.is-compact .home-nav {
+  padding: 0.36rem 0.46rem 0.36rem 0.92rem;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-lg);
+}
+
+.home-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.home-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 0.78rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.home-nav__link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+:root[data-theme="light"] .home-nav__link:hover {
+  background: rgba(16, 56, 35, 0.08);
+}
+
+.home-nav__link.is-active {
+  color: var(--accent-primary);
+  background: rgba(150,124,255, 0.12);
+}
+
+:root[data-theme="light"] .home-nav__link.is-active {
+  background: rgba(20, 110, 60, 0.12);
+}
+
+/* Skip Intro Pill (visible briefly during Scene 01 intro timeline) */
+.skip-intro-btn {
+  position: fixed;
+  bottom: clamp(1.25rem, 3.5vw, 2rem);
+  right: clamp(1.25rem, 3.5vw, 2rem);
+  z-index: var(--z-hud);
+  min-height: 38px;
+  padding: 0.45rem 1rem;
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* Right-side subtle experience progress rail */
+.experience-rail {
+  position: fixed;
+  right: clamp(1rem, 2.2vw, 1.9rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-hud);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  pointer-events: auto;
+}
+
+.experience-rail__track {
+  position: relative;
+  width: 2px;
+  height: 112px;
+  border-radius: var(--radius-pill);
+  background: var(--hairline);
+  overflow: hidden;
+}
+
+.experience-rail__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--accent-primary), var(--accent-soft));
+  box-shadow: 0 0 10px var(--accent-primary);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.experience-rail__dots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.experience-rail__dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-highlight);
+  background: transparent;
+  transition:
+    transform var(--duration-fast) var(--ease-spring),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.experience-rail__dot:hover {
+  border-color: var(--accent-primary);
+  transform: scale(1.25);
+}
+
+.experience-rail__dot.is-active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 10px var(--accent-primary);
+  transform: scale(1.25);
+}
+
+/* Floating Back-to-Top Shortcut */
+.back-top-btn {
+  position: fixed;
+  bottom: clamp(1.25rem, 3vw, 2rem);
+  right: clamp(1.1rem, 2.5vw, 2rem);
+  z-index: var(--z-hud);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  background: var(--glass-bg-strong);
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-expo);
+}
+
+.back-top-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Portal Transition Overlay */
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: radial-gradient(circle at 50% 50%, rgba(16, 62, 38, 0.92) 0%, rgba(4, 12, 8, 0.98) 72%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 520ms var(--ease-silk);
+}
+
+:root[data-theme="light"] .transition-overlay {
+  background: radial-gradient(circle at 50% 50%, rgba(235, 249, 238, 0.92) 0%, rgba(204, 232, 212, 0.98) 72%);
+}
+
+.transition-overlay.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.transition-overlay__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.portal-spinner {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--hairline);
+  border-top-color: var(--accent-primary);
+  box-shadow: 0 0 22px rgba(150,124,255, 0.25);
+  animation: portal-spin 0.95s linear infinite;
+}
+
+/* WebGL Fallback Enhancement */
+:root.webgl-fallback .world-fallback::after {
+  box-shadow: 0 -24px 80px rgba(118,87,232, 0.22);
+}
+
+/* Minimal Homepage Footer */
+.home-footer {
+  position: relative;
+  z-index: var(--z-content);
+  border-top: 1px solid var(--hairline);
+  padding-block: clamp(2rem, 4vw, 3rem);
+  background: linear-gradient(180deg, transparent, rgba(5, 14, 10, 0.45));
+}
+
+:root[data-theme="light"] .home-footer {
+  background: linear-gradient(180deg, transparent, rgba(210, 234, 218, 0.48));
+}
+
+.home-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.home-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}

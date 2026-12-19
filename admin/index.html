@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-theme-scope="stage4">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Access</title>
+  <link rel="stylesheet" href="/css/reset.css" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/stage4-theme.css" />
+</head>
+<body class="s4-body" style="display:grid;place-items:center;min-height:100svh;font-family:var(--font-body);">
+  <div class="s4-backdrop" aria-hidden="true"></div>
+  <p style="position:relative;z-index:10;color:var(--text-secondary);">Verifying session...</p>
+  <script type="module">
+    import { getAdminUser, isSupabaseConfigured } from '/js/admin/admin-api.js';
+    (async () => {
+      if (!isSupabaseConfigured()) {
+        window.location.replace('/admin/login/');
+        return;
+      }
+      const user = await getAdminUser();
+      window.location.replace(user ? '/admin/dashboard/' : '/admin/login/');
+    })();
+  </script>
+</body>
+</html>

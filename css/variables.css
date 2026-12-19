@@ -1,0 +1,245 @@
+/* ==========================================================================
+   VARIABLES.CSS — RICHU UNIVERSE Official Master Design Tokens
+   Palette: Midnight #0B1020 · Deep Navy #11172A · Elevated #171D35
+            Secondary #202945 · Electric Violet #7657E8 · Bright Violet #967CFF
+            Electric Blue #3985FF · Cyan #54D6E8 · Soft White #F4F5FF
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     OFFICIAL BRAND PALETTE
+     ------------------------------------------------------------------------ */
+  --color-midnight: #0B1020;
+  --color-deep-navy: #11172A;
+  --color-elevated: #171D35;
+  --color-secondary-surface: #202945;
+  --color-electric-violet: #7657E8;
+  --color-bright-violet: #967CFF;
+  --color-electric-blue: #3985FF;
+  --color-cyan: #54D6E8;
+  --color-soft-white: #F4F5FF;
+  --color-secondary-text: #A5AEC7;
+  --color-muted-text: #747F9C;
+
+  --color-warning: #F5C76B;
+  --color-error: #FF6B8B;
+  --color-success: #54D6E8;
+
+  /* ------------------------------------------------------------------------
+     FONT FAMILIES
+     ------------------------------------------------------------------------ */
+  --font-display: 'Space Grotesk', 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* ------------------------------------------------------------------------
+     FLUID TYPOGRAPHY SCALE
+     ------------------------------------------------------------------------ */
+  --text-display-xl: clamp(2.45rem, 1.2rem + 5vw, 5.4rem);
+  --text-display-lg: clamp(1.95rem, 1.15rem + 3.2vw, 3.85rem);
+  --text-h1: clamp(1.7rem, 1.1rem + 2.2vw, 2.95rem);
+  --text-h2: clamp(1.38rem, 1.02rem + 1.35vw, 2.2rem);
+  --text-h3: clamp(1.12rem, 0.96rem + 0.55vw, 1.42rem);
+  --text-body-lg: clamp(1rem, 0.94rem + 0.25vw, 1.18rem);
+  --text-body: clamp(0.94rem, 0.9rem + 0.12vw, 1rem);
+  --text-body-sm: clamp(0.84rem, 0.82rem + 0.08vw, 0.9rem);
+  --text-caption: clamp(0.76rem, 0.74rem + 0.06vw, 0.82rem);
+  --text-micro: clamp(0.68rem, 0.66rem + 0.05vw, 0.74rem);
+
+  --leading-none: 0.96;
+  --leading-tight: 1.08;
+  --leading-snug: 1.28;
+  --leading-normal: 1.62;
+  --leading-relaxed: 1.75;
+
+  --tracking-tighter: -0.035em;
+  --tracking-tight: -0.022em;
+  --tracking-normal: -0.005em;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.14em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ------------------------------------------------------------------------
+     SPACING SCALE
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --section-pad-y: clamp(4rem, 2.8rem + 5vw, 8.5rem);
+  --container-max: 1260px;
+  --container-pad-x: clamp(1rem, 4vw, 2.75rem);
+
+  /* ------------------------------------------------------------------------
+     RADII, BLUR, TIMING & Z-INDEX
+     ------------------------------------------------------------------------ */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --blur-sm: 8px;
+  --blur-md: 16px;
+  --blur-lg: 24px;
+  --blur-xl: 36px;
+
+  --duration-instant: 140ms;
+  --duration-fast: 240ms;
+  --duration-base: 380ms;
+  --duration-slow: 640ms;
+  --duration-theme: 800ms;
+
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-silk: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+
+  --z-canvas: 0;
+  --z-fallback: -1;
+  --z-vignette: 1;
+  --z-content: 10;
+  --z-nav: 40;
+  --z-hud: 50;
+  --z-tooltip: 70;
+  --z-drawer: 80;
+  --z-modal: 100;
+  --z-toast: 120;
+
+  /* ------------------------------------------------------------------------
+     DEFAULT THEME: DARK (Midnight Violet Cosmic Universe)
+     ------------------------------------------------------------------------ */
+  color-scheme: dark;
+
+  --bg-deep: #0B1020;
+  --bg-shadow: #11172A;
+  --bg-elevated: rgba(23, 29, 53, 0.72);
+  --bg-overlay: rgba(6, 9, 18, 0.72);
+
+  --text-primary: #F4F5FF;
+  --text-secondary: #A5AEC7;
+  --text-muted: #747F9C;
+  --text-inverse: #0B1020;
+
+  --accent-primary: #967CFF;
+  --accent-secondary: #7657E8;
+  --accent-soft: #C7BBFF;
+  --accent-nature: #3985FF;
+  --accent-deep: #202945;
+
+  --glass-bg: rgba(255, 255, 255, 0.045);
+  --glass-bg-strong: rgba(17, 23, 42, 0.78);
+  --glass-bg-hover: rgba(255, 255, 255, 0.08);
+  --glass-bg-fallback: rgba(17, 23, 42, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-border-strong: rgba(150, 124, 255, 0.44);
+  --glass-highlight: rgba(255, 255, 255, 0.16);
+  --glass-inner-top: rgba(255, 255, 255, 0.10);
+  --glass-inner-bottom: rgba(84, 214, 232, 0.05);
+
+  --hairline: rgba(244, 245, 255, 0.09);
+  --hairline-strong: rgba(150, 124, 255, 0.34);
+
+  --shadow-sm: 0 6px 20px rgba(4, 7, 16, 0.36);
+  --shadow-md: 0 16px 42px rgba(4, 7, 16, 0.48);
+  --shadow-lg: 0 28px 80px rgba(2, 4, 12, 0.65);
+
+  --glow-sm: 0 0 18px rgba(118, 87, 232, 0.28);
+  --glow-md: 0 0 36px rgba(57, 133, 255, 0.24);
+  --glow-lg: 0 0 70px rgba(118, 87, 232, 0.22);
+
+  --pointer-glow: rgba(150, 124, 255, 0.16);
+  --focus-ring: #967CFF;
+  --selection-bg: rgba(118, 87, 232, 0.36);
+  --selection-fg: #F4F5FF;
+
+  --btn-primary-bg: linear-gradient(135deg, #7657E8 0%, #3985FF 100%);
+  --btn-primary-bg-hover: linear-gradient(135deg, #8A6DF5 0%, #5298FF 100%);
+  --btn-primary-border: rgba(150, 124, 255, 0.56);
+  --btn-primary-fg: #F4F5FF;
+
+  --hero-scrim: radial-gradient(ellipse 76% 62% at 50% 42%, rgba(11, 16, 32, 0.64) 0%, rgba(11, 16, 32, 0.26) 60%, rgba(11, 16, 32, 0) 100%);
+  --edge-vignette: radial-gradient(ellipse 100% 92% at 50% 45%, transparent 48%, rgba(6, 9, 18, 0.58) 100%);
+
+  --fallback-sky:
+    radial-gradient(circle at 76% 20%, rgba(150, 124, 255, 0.28) 0%, rgba(57, 133, 255, 0.14) 18%, rgba(11, 16, 32, 0) 46%),
+    radial-gradient(circle at 22% 86%, rgba(84, 214, 232, 0.14) 0%, transparent 42%),
+    linear-gradient(180deg, #0B1020 0%, #11172A 48%, #171D35 76%, #0B1020 100%);
+}
+
+/* ==========================================================================
+   LIGHT THEME — Crisp Pearl-Indigo Daylight Universe
+   ========================================================================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-deep: #F1F3FC;
+  --bg-shadow: #E4E8F7;
+  --bg-elevated: rgba(255, 255, 255, 0.80);
+  --bg-overlay: rgba(17, 23, 42, 0.42);
+
+  --text-primary: #0F152A;
+  --text-secondary: #394261;
+  --text-muted: #5C678A;
+  --text-inverse: #F4F5FF;
+
+  --accent-primary: #5D3FD3;
+  --accent-secondary: #7657E8;
+  --accent-soft: #4328A8;
+  --accent-nature: #226CE0;
+  --accent-deep: #2B3354;
+  --color-success: #0C9BB0;
+
+  --glass-bg: rgba(255, 255, 255, 0.66);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-bg-hover: rgba(255, 255, 255, 0.95);
+  --glass-bg-fallback: rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(17, 23, 42, 0.11);
+  --glass-border-strong: rgba(93, 63, 211, 0.40);
+  --glass-highlight: rgba(255, 255, 255, 0.92);
+  --glass-inner-top: rgba(255, 255, 255, 0.92);
+  --glass-inner-bottom: rgba(118, 87, 232, 0.05);
+
+  --hairline: rgba(17, 23, 42, 0.11);
+  --hairline-strong: rgba(93, 63, 211, 0.32);
+
+  --shadow-sm: 0 6px 20px rgba(17, 23, 42, 0.07);
+  --shadow-md: 0 14px 36px rgba(17, 23, 42, 0.10);
+  --shadow-lg: 0 24px 64px rgba(17, 23, 42, 0.14);
+
+  --glow-sm: 0 0 16px rgba(118, 87, 232, 0.18);
+  --glow-md: 0 0 28px rgba(57, 133, 255, 0.16);
+  --glow-lg: 0 0 56px rgba(118, 87, 232, 0.14);
+
+  --pointer-glow: rgba(118, 87, 232, 0.10);
+  --focus-ring: #5D3FD3;
+  --selection-bg: rgba(118, 87, 232, 0.22);
+  --selection-fg: #0F152A;
+
+  --btn-primary-bg: linear-gradient(135deg, #5D3FD3 0%, #2571E8 100%);
+  --btn-primary-bg-hover: linear-gradient(135deg, #6E50E6 0%, #3985FF 100%);
+  --btn-primary-border: rgba(93, 63, 211, 0.6);
+  --btn-primary-fg: #FFFFFF;
+
+  --hero-scrim: radial-gradient(ellipse 78% 66% at 50% 44%, rgba(241, 243, 252, 0.84) 0%, rgba(241, 243, 252, 0.48) 60%, rgba(241, 243, 252, 0) 100%);
+  --edge-vignette: radial-gradient(ellipse 100% 90% at 50% 45%, transparent 56%, rgba(17, 23, 42, 0.12) 100%);
+
+  --fallback-sky:
+    radial-gradient(circle at 76% 20%, rgba(150, 124, 255, 0.22) 0%, rgba(84, 214, 232, 0.16) 18%, transparent 46%),
+    linear-gradient(180deg, #e5e9fa 0%, #f1f3fc 48%, #d7def5 82%, #bcc6ec 100%);
+}

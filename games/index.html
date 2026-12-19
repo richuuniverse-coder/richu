@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-theme-scope="stage4">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Interactive Web Games | RICHU UNIVERSE</title>
+  <meta name="description" content="Interactive browser games and creative gameplay experiments inside RICHU UNIVERSE." />
+  <meta name="theme-color" content="#0B1020" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/reset.css" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/typography.css" />
+  <link rel="stylesheet" href="/css/glassmorphism.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/stage4-theme.css" />
+  <link rel="stylesheet" href="/css/stage4-library.css" />
+  <link rel="stylesheet" href="/css/richu-final.css" />
+</head>
+<body class="s4-body">
+  <div class="s4-backdrop" aria-hidden="true"></div>
+  <header class="s4-header">
+    <div class="s4-header__inner">
+      <a href="/" class="brand-lockup"><img src="/assets/images/logo-icon.svg" alt="" class="ru-logo-icon" /><span class="brand-wordmark">RICHU UNIVERSE</span></a>
+      <nav class="s4-nav-links" aria-label="Main navigation">
+        <a class="s4-nav-link" href="/">Home</a>
+        <a class="s4-nav-link" href="/explore/">Explore</a>
+        <a class="s4-nav-link" href="/animations/">Animations</a>
+        <a class="s4-nav-link" href="/websites/">Websites</a>
+        <a class="s4-nav-link" href="/3d-models/">3D Models</a>
+        <a class="s4-nav-link is-active" href="/games/" aria-current="page">Web Games</a>
+      </nav>
+      <button type="button" class="glass-button glass-button--icon theme-toggle" data-theme-toggle aria-label="Toggle theme">
+        <span class="theme-icon-wrap" aria-hidden="true">
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.55 1.55M17.55 17.55l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.55-1.55M17.55 6.45l1.55-1.55"/></svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main class="s4-main">
+    <section class="s4-hero">
+      <div class="s4-hero__copy">
+        <span class="type-micro" style="color:#54D6E8;">Category 04 · Web Games</span>
+        <h1 class="type-display-lg">WEB <span class="ru-gradient-text">GAMES.</span></h1>
+        <p class="type-body-lg" style="max-width:52ch;">Enter interactive browser games, experiments, and creative gameplay experiences running safely inside isolated sandboxes.</p>
+      </div>
+      <div class="s4-hero__art" aria-hidden="true"><div class="s4-orbit-ring"></div><div class="s4-orbit-core"></div></div>
+    </section>
+
+    <section class="empty-state">
+      <span class="type-micro" style="color:#967CFF;">Coming Soon</span>
+      <h2 class="type-h2">Interactive Games Arcade Coming Next</h2>
+      <p class="type-body-sm" style="max-width:48ch;">
+        Isolated sandbox game containers are prepared for future publication. No fake games are displayed here. Explore our live Animations collection right now!
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;margin-top:0.5rem;">
+        <a href="/animations/" class="glass-button glass-button--primary">Explore Animations →</a>
+        <a href="/explore/" class="glass-button">Back to Dashboard</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ru-footer">
+    <div class="container ru-footer__bottom" style="padding-top:0;">
+      <span>&copy; 2026 RICHU UNIVERSE. All rights reserved.</span>
+      <div style="display:flex;gap:1.25rem;flex-wrap:wrap;"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div>
+    </div>
+  </footer>
+  <script type="module">import { initTheme } from '/js/theme.js'; initTheme();</script>
+</body>
+</html>

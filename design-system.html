@@ -1,0 +1,673 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Stage 1 Brand Identity, Visual Design System, and Immersive 3D Cosmic Environment Foundation." />
+  <meta name="theme-color" content="#0B1020" />
+  <title>RICHU UNIVERSE — Brand Identity &amp; Visual Design System</title>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+
+  <!-- Editorial Font Pair (Maximum 2 families, crisp local fallbacks included) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme flash before stylesheets paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('platform-theme');
+        var theme = saved === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.add('js-ready');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Design System Stylesheets (strict modular pure CSS3) -->
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/typography.css" />
+  <link rel="stylesheet" href="./css/glassmorphism.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/global.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Persistent CSS Fallback Landscape (shown gracefully if WebGL fails) -->
+  <div class="world-fallback" aria-hidden="true"></div>
+
+  <!-- Persistent Immersive 3D Environment Canvas -->
+  <canvas id="world-canvas" aria-hidden="true"></canvas>
+
+  <!-- Atmospheric Edge Vignette -->
+  <div class="world-vignette" aria-hidden="true"></div>
+
+  <!-- Floating Glass Navigation -->
+  <header class="site-header">
+    <nav class="glass-navigation" aria-label="Primary navigation">
+      <a href="#top" class="brand-lockup" aria-label="Return to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="9" stroke="currentColor" stroke-opacity="0.24" fill="currentColor" fill-opacity="0.06"/>
+          <path d="M16 7L24 21H19L16 15.5L13 21H8L16 7Z" fill="var(--accent-primary)"/>
+          <circle cx="16" cy="24" r="1.8" fill="var(--accent-soft)"/>
+        </svg>
+        <span class="brand-wordmark" data-brand="name">RICHU UNIVERSE</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a class="nav-link is-active" href="#world" data-nav-link>World</a></li>
+        <li><a class="nav-link" href="#palette" data-nav-link>Palette</a></li>
+        <li><a class="nav-link" href="#typography" data-nav-link>Typography</a></li>
+        <li><a class="nav-link" href="#glass" data-nav-link>Glass</a></li>
+        <li><a class="nav-link" href="#motion" data-nav-link>Motion</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="glass-button glass-button--icon theme-toggle"
+          data-theme-toggle
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+          title="Toggle sun and moon theme"
+        >
+          <span class="theme-icon-wrap" aria-hidden="true">
+            <!-- Moon Icon (Dark Theme) -->
+            <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+            </svg>
+            <!-- Sun Icon (Light Theme) -->
+            <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.55 1.55M17.55 17.55l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.55-1.55M17.55 6.45l1.55-1.55"/>
+            </svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="glass-button glass-button--icon mobile-menu-btn"
+          data-mobile-menu-open
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 8h16M4 16h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Accessible Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" hidden>
+    <button
+      type="button"
+      class="glass-button glass-button--icon mobile-drawer__close"
+      data-mobile-menu-close
+      aria-label="Close navigation menu"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+    <a class="mobile-drawer__link" href="#world" data-mobile-link>World</a>
+    <a class="mobile-drawer__link" href="#palette" data-mobile-link>Palette</a>
+    <a class="mobile-drawer__link" href="#typography" data-mobile-link>Typography</a>
+    <a class="mobile-drawer__link" href="#glass" data-mobile-link>Glass</a>
+    <a class="mobile-drawer__link" href="#motion" data-mobile-link>Motion</a>
+  </div>
+
+  <!-- Main Scrollable Experience -->
+  <main id="main-content" class="site-main">
+    <!-- ==================================================================
+         HERO — Brand Philosophy & Live 3D Atmosphere
+         ================================================================== -->
+    <section id="top" class="hero container" aria-label="Introduction">
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__badge" data-reveal>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="type-micro" data-brand="edition">Stage 01 — Foundation</span>
+        </div>
+
+        <h1 class="type-display-xl hero__title" data-reveal>
+          Code becomes <span class="display-accent">creativity.</span>
+        </h1>
+
+        <p class="type-body-lg hero__lead" data-reveal data-brand="tagline">
+          Enter a world where code becomes creativity. An architectural brand identity, cosmic design system, and living 3D sanctuary built for the next generation of interactive web experiences.
+        </p>
+
+        <div class="hero__actions" data-reveal>
+          <a href="#world" class="glass-button glass-button--primary">
+            Explore System
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+          <button type="button" class="glass-button" data-atmosphere-toggle aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+              <circle cx="12" cy="12" r="2.8"/>
+            </svg>
+            Inspect Atmosphere
+          </button>
+        </div>
+      </div>
+
+      <div class="hero__footer">
+        <div class="camera-presets" role="group" aria-label="3D Camera Viewpoints">
+          <span class="type-micro" style="margin-right: 0.45rem;">View</span>
+          <button type="button" class="camera-preset-btn is-active" data-camera-preset="valley" aria-pressed="true">Valley</button>
+          <button type="button" class="camera-preset-btn" data-camera-preset="ridge" aria-pressed="false">Ridge</button>
+          <button type="button" class="camera-preset-btn" data-camera-preset="canopy" aria-pressed="false">Canopy</button>
+          <button type="button" class="camera-preset-btn" data-camera-preset="horizon" aria-pressed="false">Horizon</button>
+        </div>
+
+        <a href="#world" class="scroll-cue" aria-label="Scroll to design system">
+          <span class="type-micro">Scroll</span>
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CHAPTER 01 — Living 3D Environment & Future Platform Pillars
+         ================================================================== -->
+    <section id="world" class="section container section-veil" aria-labelledby="world-heading">
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span class="type-micro">01 — Living Environment</span>
+        </div>
+        <h2 id="world-heading" class="type-display-lg">An atmospheric digital sanctuary.</h2>
+        <p class="type-body-lg">
+          Rolling procedural hills, instanced fantasy timber, reflective valley water, drifting firefly spores, and a luminous celestial disc respond smoothly to pointer parallax, scroll depth, and theme polarity.
+        </p>
+      </div>
+
+      <div class="glass-panel env-toolbar" data-spotlight data-reveal>
+        <div class="env-stats" aria-live="polite">
+          <div class="env-stat">
+            <span class="type-micro">Renderer</span>
+            <span class="env-stat__value" data-env-renderer>Initializing</span>
+          </div>
+          <div class="env-stat">
+            <span class="type-micro">Theme</span>
+            <span class="env-stat__value" data-env-theme>Dark · Moon</span>
+          </div>
+          <div class="env-stat">
+            <span class="type-micro">Motion</span>
+            <span class="env-stat__value" data-env-motion>Full</span>
+          </div>
+          <div class="env-stat">
+            <span class="type-micro">Quality Tier</span>
+            <span class="env-stat__value" data-env-tier>Auto</span>
+          </div>
+        </div>
+
+        <div class="specimen-row">
+          <button type="button" class="glass-button" data-motion-toggle aria-pressed="false">
+            Calm Motion
+          </button>
+          <button type="button" class="glass-button" data-atmosphere-toggle aria-pressed="false">
+            Zen View
+          </button>
+        </div>
+      </div>
+
+      <div class="pillar-list" data-reveal>
+        <div class="pillar-row">
+          <span class="pillar-row__index">01</span>
+          <h3 class="type-h3 pillar-row__title">Animation Library</h3>
+          <p class="type-body pillar-row__desc">Curated HTML, CSS, and JavaScript motion studies built atop this token architecture.</p>
+          <span class="pillar-row__status">Live</span>
+          <h3 class="type-h3 pillar-row__title">Design &amp; Template Archive</h3>
+          <p class="type-body pillar-row__desc">Editorial layouts, landing experiences, and modular component systems.</p>
+          <span class="pillar-row__status">Future Stage</span>
+        </div>
+        <div class="pillar-row">
+          <span class="pillar-row__index">03</span>
+          <h3 class="type-h3 pillar-row__title">3D Model Vault</h3>
+          <p class="type-body pillar-row__desc">Real-time inspected assets rendered cleanly within the same WebGL pipeline.</p>
+          <span class="pillar-row__status">Future Stage</span>
+        </div>
+        <div class="pillar-row">
+          <span class="pillar-row__index">04</span>
+          <h3 class="type-h3 pillar-row__title">Web Games Library</h3>
+          <p class="type-body pillar-row__desc">Playable browser experiments, physics sandboxes, and interactive worlds.</p>
+          <span class="pillar-row__status">Future Stage</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CHAPTER 02 — Master Colour System (70 / 20 / 10)
+         ================================================================== -->
+    <section id="palette" class="section container section-veil" aria-labelledby="palette-heading">
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span class="type-micro">02 — Master Colour System</span>
+        </div>
+        <h2 id="palette-heading" class="type-display-lg">Midnight restraint &amp; light discipline.</h2>
+        <p class="type-body-lg">
+          Luminous violet and cyan are reserved strictly for intent, focus, and illumination. Click any swatch to copy its exact HEX token to your clipboard.
+        </p>
+      </div>
+
+      <div data-reveal>
+        <div class="distribution-bar" role="img" aria-label="Colour distribution: 70 percent dark environment, 20 percent violet and blue tones, 10 percent luminous highlights">
+          <div class="distribution-bar__seg" style="width: 70%; background: linear-gradient(90deg, #0B1020, #11172A);"></div>
+          <div class="distribution-bar__seg" style="width: 20%; background: linear-gradient(90deg, #171D35, #3985FF);"></div>
+          <div class="distribution-bar__seg" style="width: 10%; background: linear-gradient(90deg, #7657E8, #967CFF, #54D6E8);"></div>
+        </div>
+        <div class="distribution-legend">
+          <span class="type-caption"><strong class="text-primary">70%</strong> Dark environmental depth</span>
+          <span class="type-caption"><strong class="text-primary">20%</strong> Violet &amp; electric blue accents</span>
+          <span class="type-caption"><strong class="text-primary">10%</strong> Highlights &amp; cyan accents</span>
+        </div>
+      </div>
+
+      <div class="swatch-group" data-reveal>
+        <p class="type-micro swatch-group__label">Primary Environment</p>
+        <div class="swatch-grid">
+          <button type="button" class="swatch" data-copy="#0B1020" aria-label="Copy Midnight Navy hex #0B1020">
+            <span class="swatch__chip" style="background: #0B1020;"></span>
+            <span class="swatch__meta"><span class="swatch__name">Midnight Navy</span><span class="swatch__hex">#0B1020</span></span>
+          </button>
+          <button type="button" class="swatch" data-copy="#11172A" aria-label="Copy Deep Navy hex #11172A">
+            <span class="swatch__chip" style="background: #11172A;"></span>
+            <span class="swatch__meta"><span class="swatch__name">Deep Navy</span><span class="swatch__hex">#11172A</span></span>
+          </button>
+          <button type="button" class="swatch" data-copy="#171D35" aria-label="Copy Elevated Surface hex #171D35">
+            <span class="swatch__chip" style="background: #171D35;"></span>
+            <span class="swatch__meta"><span class="swatch__name">Elevated Surface</span><span class="swatch__hex">#171D35</span></span>
+          </button>
+          <button type="button" class="swatch" data-copy="#3985FF" aria-label="Copy Electric Blue hex #3985FF">
+            <span class="swatch__chip" style="background: #3985FF;"></span>
+            <span class="swatch__meta"><span class="swatch__name">Electric Blue</span><span class="swatch__hex">#3985FF</span></span>
+          </button>
+          <button type="button" class="swatch" data-copy="#7657E8" aria-label="Copy Electric Violet hex #7657E8">
+            <span class="swatch__chip" style="background: #7657E8;"></span>
+            <span class="swatch__meta"><span class="swatch__name">Electric Violet</span><span class="swatch__hex">#7657E8</span></span>
+          </button>
+          <button type="button" class="swatch" data-copy="#967CFF" aria-label="Copy Bright Violet hex #967CFF">
+            <span class="swatch__chip" style="background: #967CFF;"></span>
+            <span class="swatch__meta"><span class="swatch__name">Bright Violet</span><span class="swatch__hex">#967CFF</span></span>
+          </button>
+          <button type="button" class="swatch" data-copy="#54D6E8" aria-label="Copy Cyan hex #54D6E8">
+            <span class="swatch__chip" style="background: #54D6E8;"></span>
+            <span class="swatch__meta"><span class="swatch__name">Cyan</span><span class="swatch__hex">#54D6E8</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="swatch-group" data-reveal>
+        <p class="type-micro swatch-group__label">Typography &amp; Semantic Accents</p>
+        <div class="swatch-grid">
+          <button type="button" class="swatch" data-copy="#F4F5FF" aria-label="Copy Primary Text hex #F4F5FF">
+            <span class="swatch__chip" style="background: #F4F5FF;"></span>
+            <span class="swatch__meta"><span class="swatch__name">Soft White</span><span class="swatch__hex">#F4F5FF</span></span>
+          </button>
+          <button type="button" class="swatch" data-copy="#A5AEC7" aria-label="Copy Secondary Text hex #A5AEC7">
+            <span class="swatch__chip" style="background: #A5AEC7;"></span>
+            <span class="swatch__meta"><span class="swatch__name">Secondary Text</span><span class="swatch__hex">#A5AEC7</span></span>
+          </button>
+          <button type="button" class="swatch" data-copy="#747F9C" aria-label="Copy Muted Text hex #747F9C">
+            <span class="swatch__chip" style="background: #747F9C;"></span>
+            <span class="swatch__meta"><span class="swatch__name">Muted Text</span><span class="swatch__hex">#747F9C</span></span>
+          </button>
+          <button type="button" class="swatch" data-copy="#F5C76B" aria-label="Copy Warning hex #F5C76B">
+            <span class="swatch__chip" style="background: #F5C76B;"></span>
+            <span class="swatch__meta"><span class="swatch__name">Warning</span><span class="swatch__hex">#F5C76B</span></span>
+          </button>
+          <button type="button" class="swatch" data-copy="#FF6B8B" aria-label="Copy Error hex #FF6B8B">
+            <span class="swatch__chip" style="background: #FF6B8B;"></span>
+            <span class="swatch__meta"><span class="swatch__name">Error</span><span class="swatch__hex">#FF6B8B</span></span>
+          </button>
+          <button type="button" class="swatch" data-copy="#54D6E8" aria-label="Copy Success hex #54D6E8">
+            <span class="swatch__chip" style="background: #54D6E8;"></span>
+            <span class="swatch__meta"><span class="swatch__name">Success</span><span class="swatch__hex">#54D6E8</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CHAPTER 03 — Editorial Typography System
+         ================================================================== -->
+    <section id="typography" class="section container section-veil" aria-labelledby="typography-heading">
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span class="type-micro">03 — Typography System</span>
+        </div>
+        <h2 id="typography-heading" class="type-display-lg">Two voices. Fluid precision.</h2>
+        <p class="type-body-lg">
+          A disciplined two-family pairing scaled continuously across viewports with CSS <code>clamp()</code> for cinematic headlines and effortless reading comfort.
+        </p>
+      </div>
+
+      <div class="font-pair" data-reveal>
+        <article class="glass-panel" data-spotlight>
+          <span class="type-micro">Display &amp; Headings</span>
+          <p class="font-card__sample" style="font-family: var(--font-display);">Aa</p>
+          <h3 class="type-h3">Space Grotesk</h3>
+          <p class="type-body-sm">Geometric clarity with subtle editorial character. Used for hero statements, section titles, and architectural numerals.</p>
+        </article>
+        <article class="glass-panel" data-spotlight>
+          <span class="type-micro">Body &amp; Interface</span>
+          <p class="font-card__sample" style="font-family: var(--font-body);">Aa</p>
+          <h3 class="type-h3">Inter</h3>
+          <p class="type-body-sm">High x-height optical legibility designed for dark glass interfaces, dense documentation, and accessible micro labels.</p>
+        </article>
+      </div>
+
+      <div class="type-ledger" data-reveal>
+        <div class="type-row">
+          <div class="type-row__meta"><span class="type-caption text-primary">Display XL</span><span class="type-micro">Hero</span></div>
+          <p class="type-display-xl">RICHU UNIVERSE</p>
+          <span class="type-row__spec">500 · 0.94 lh · -0.04em</span>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta"><span class="type-caption text-primary">Display Large</span><span class="type-micro">Chapter</span></div>
+          <p class="type-display-lg">Digital craft.</p>
+          <span class="type-row__spec">500 · 1.08 lh · -0.04em</span>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta"><span class="type-caption text-primary">Heading 1</span><span class="type-micro">H1</span></div>
+          <p class="type-h1">Living architecture</p>
+          <span class="type-row__spec">500 · 1.08 lh · -0.025em</span>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta"><span class="type-caption text-primary">Heading 2</span><span class="type-micro">H2</span></div>
+          <p class="type-h2">Spatial interface system</p>
+          <span class="type-row__spec">500 · 1.16 lh · -0.025em</span>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta"><span class="type-caption text-primary">Heading 3</span><span class="type-micro">H3</span></div>
+          <p class="type-h3">Atmospheric precision in motion</p>
+          <span class="type-row__spec">500 · 1.28 lh · -0.015em</span>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta"><span class="type-caption text-primary">Body Large</span><span class="type-micro">Lead</span></div>
+          <p class="type-body-lg">Every visual element carries intent across dark and sunlit worlds.</p>
+          <span class="type-row__spec">400 · 1.62 lh</span>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta"><span class="type-caption text-primary">Body Regular</span><span class="type-micro">Default</span></div>
+          <p class="type-body">Balanced reading contrast tuned against translucent cosmic glass surfaces.</p>
+          <span class="type-row__spec">400 · 1.62 lh</span>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta"><span class="type-caption text-primary">Body Small</span><span class="type-micro">UI</span></div>
+          <p class="type-body-sm">Controls, descriptions, form helpers, and secondary navigation links.</p>
+          <span class="type-row__spec">400 · 1.56 lh</span>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta"><span class="type-caption text-primary">Caption</span><span class="type-micro">Meta</span></div>
+          <p class="type-caption">Specimen metadata, token values, and timestamp references.</p>
+          <span class="type-row__spec">500 · 1.45 lh</span>
+        </div>
+        <div class="type-row">
+          <div class="type-row__meta"><span class="type-caption text-primary">Micro Label</span><span class="type-micro">Eyebrow</span></div>
+          <p class="type-micro">Stage 01 · Design Token Reference</p>
+          <span class="type-row__spec">600 · 0.14em track</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CHAPTER 04 — Glassmorphism Component System
+         ================================================================== -->
+    <section id="glass" class="section container section-veil" aria-labelledby="glass-heading">
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span class="type-micro">04 — Glass Component System</span>
+        </div>
+        <h2 id="glass-heading" class="type-display-lg">Selective translucent surfaces.</h2>
+        <p class="type-body-lg">
+          Optical hierarchy crafted with restrained blur, hairline internal highlights, and graceful fallbacks wherever <code>backdrop-filter</code> is unsupported.
+        </p>
+      </div>
+
+      <div class="glass-showcase" data-reveal>
+        <!-- .glass-panel + .glass-button + .glass-tooltip -->
+        <article class="glass-panel span-7 specimen-stack" data-spotlight>
+          <div>
+            <span class="type-micro">.glass-panel · .glass-button · .glass-tooltip</span>
+            <h3 class="type-h3" style="margin-top: 0.45rem;">Actions &amp; Overlays</h3>
+            <p class="type-body-sm" style="margin-top: 0.35rem;">Primary, secondary, ghost, and tooltip-enhanced interactive states with crisp keyboard focus rings.</p>
+          </div>
+
+          <div class="specimen-row">
+            <button type="button" class="glass-button glass-button--primary" data-modal-open="token-modal">
+              Open .glass-modal
+            </button>
+            <div class="tooltip-anchor">
+              <button type="button" class="glass-button" data-copy="backdrop-filter: blur(16px);">
+                Hover for .glass-tooltip
+              </button>
+              <span class="glass-tooltip" role="tooltip">Click to copy CSS blur token</span>
+            </div>
+            <button type="button" class="glass-button glass-button--ghost" data-theme-toggle>
+              Switch Theme
+            </button>
+          </div>
+
+          <div style="margin-top: 0.6rem;">
+            <span class="type-micro" style="display: block; margin-bottom: 0.55rem;">.glass-navigation pattern</span>
+            <div class="mini-nav" role="group" aria-label="Sample glass navigation">
+              <button type="button" class="mini-nav__item is-active" data-mini-nav>Overview</button>
+              <button type="button" class="mini-nav__item" data-mini-nav>Tokens</button>
+              <button type="button" class="mini-nav__item" data-mini-nav>Motion</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- .glass-input -->
+        <article class="glass-panel span-5 specimen-stack" data-spotlight>
+          <div>
+            <span class="type-micro">.glass-input</span>
+            <h3 class="type-h3" style="margin-top: 0.45rem;">Configurable Identity</h3>
+            <p class="type-body-sm" style="margin-top: 0.35rem;">Test the live input surface by renaming the brand wordmark across the entire page.</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="brand-name-input">Live Brand Wordmark</label>
+            <input
+              id="brand-name-input"
+              type="text"
+              class="glass-input"
+              value="RICHU UNIVERSE"
+              maxlength="18"
+              placeholder="Enter brand name..."
+              autocomplete="off"
+              data-brand-input
+            />
+            <span class="field-hint">Updates header, footer, and page title instantly in memory.</span>
+          </div>
+        </article>
+
+        <!-- .glass-card -->
+        <article class="glass-card span-6" data-spotlight>
+          <span class="type-micro">.glass-card</span>
+          <h3 class="type-h3" style="margin-top: 0.45rem;">Elevation &amp; Pointer Sheen</h3>
+          <p class="type-body-sm" style="margin-top: 0.45rem;">
+            Hover to inspect subtle vertical lift, specular edge lighting, and soft violet ambient falloff without overpowering surrounding content.
+          </p>
+        </article>
+
+        <article class="glass-card span-6" data-spotlight>
+          <span class="type-micro">Accessibility Contrast</span>
+          <h3 class="type-h3" style="margin-top: 0.45rem;">Dual-Polarity Readability</h3>
+          <p class="type-body-sm" style="margin-top: 0.45rem;">
+            Dark and light glass recipes adapt tint opacity, inner highlights, shadow warmth, and border ink so typography stays legible in every scene state.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CHAPTER 05 — Motion & Interaction Language
+         ================================================================== -->
+    <section id="motion" class="section container section-veil" aria-labelledby="motion-heading">
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span class="type-micro">05 — Motion Language</span>
+        </div>
+        <h2 id="motion-heading" class="type-display-lg">Deliberate, weightless timing.</h2>
+        <p class="type-body-lg">
+          GPU-friendly transitions, GSAP scroll choreography, and automatic respect for <code>prefers-reduced-motion</code> keep every frame poised.
+        </p>
+      </div>
+
+      <div class="motion-grid" data-reveal>
+        <article class="glass-panel span-7" data-spotlight>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+            <div>
+              <span class="type-micro">Signature Curves</span>
+              <h3 class="type-h3" style="margin-top: 0.35rem;">Easing Comparison</h3>
+            </div>
+            <button type="button" class="glass-button" data-replay-motion>
+              Replay Motion
+            </button>
+          </div>
+
+          <div class="motion-tracks">
+            <div>
+              <div class="motion-track-header">
+                <span class="type-body-sm text-primary">Expo Out</span>
+                <span class="type-mono text-muted">cubic-bezier(0.16, 1, 0.3, 1)</span>
+              </div>
+              <div class="motion-track" data-motion-track>
+                <span class="motion-track-dot motion-track-dot--expo"></span>
+              </div>
+            </div>
+            <div>
+              <div class="motion-track-header">
+                <span class="type-body-sm text-primary">Silk Standard</span>
+                <span class="type-mono text-muted">cubic-bezier(0.4, 0, 0.2, 1)</span>
+              </div>
+              <div class="motion-track" data-motion-track>
+                <span class="motion-track-dot motion-track-dot--silk"></span>
+              </div>
+            </div>
+            <div>
+              <div class="motion-track-header">
+                <span class="type-body-sm text-primary">Soft Spring</span>
+                <span class="type-mono text-muted">cubic-bezier(0.34, 1.32, 0.64, 1)</span>
+              </div>
+              <div class="motion-track" data-motion-track>
+                <span class="motion-track-dot motion-track-dot--spring"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-panel span-5 spotlight-pad" data-spotlight>
+          <div>
+            <span class="type-micro">Interactive Surface</span>
+            <h3 class="type-h3" style="margin-top: 0.35rem;">Pointer-Responsive Light</h3>
+          </div>
+          <p class="type-body-sm">
+            Glide your cursor across this glass plane to observe soft localized specular illumination calibrated to the active theme palette.
+          </p>
+          <span class="type-caption text-accent">Native CSS Variables · Zero Layout Thrash</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Exit Pill for Zen / Inspect Atmosphere Mode -->
+  <button
+    type="button"
+    class="glass-button glass-button--primary atmosphere-exit-pill"
+    data-atmosphere-toggle
+    aria-pressed="true"
+  >
+    Exit Atmosphere View
+  </button>
+
+  <!-- Accessible Glass Modal Dialog (.glass-modal) -->
+  <div id="token-modal" class="glass-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="token-modal-title" hidden>
+    <div class="glass-modal" data-spotlight>
+      <div class="modal-header">
+        <div>
+          <span class="type-micro">.glass-modal Specimen</span>
+          <h2 id="token-modal-title" class="type-h2" style="margin-top: 0.35rem;">Core System Tokens</h2>
+        </div>
+        <button type="button" class="glass-button glass-button--icon" data-modal-close aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+      <p class="type-body-sm">
+        Press <kbd class="type-mono">Escape</kbd> or click outside this dialog to close. All tokens live in <code>css/variables.css</code> for zero-friction theming.
+      </p>
+      <div class="token-list">
+        <div class="token-item"><span>midnight navy</span><code>--color-deep-forest: #0B1020</code></div>
+        <div class="token-item"><span>Elevated Surface</span><code>--color-elevated: #171D35</code></div>
+        <div class="token-item"><span>Bright Violet</span><code>--accent-primary: #967CFF</code></div>
+        <div class="token-item"><span>Glass Surface</span><code>rgba(255, 255, 255, 0.05)</code></div>
+        <div class="token-item"><span>Glass Blur</span><code>--blur-md: 16px</code></div>
+        <div class="token-item"><span>Theme Transition</span><code>--duration-theme: 900ms</code></div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+        <button type="button" class="glass-button glass-button--primary" data-modal-close>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span class="brand-wordmark" data-brand="name">RICHU UNIVERSE</span>
+        <span class="type-caption" data-brand="tagline">Enter a world where code becomes creativity.</span>
+        <span class="type-micro" style="margin-top: 0.25rem;">&copy; <span data-brand="year">2026</span> <span data-brand="name">RICHU UNIVERSE</span> · Design System Reference</span>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="glass-button" data-theme-toggle>Toggle Theme</button>
+        <a href="#top" class="glass-button glass-button--icon" aria-label="Back to top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M6 11l6-6 6 6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Live Region -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast" data-toast hidden>
+      <span class="toast__dot" aria-hidden="true"></span>
+      <span data-toast-text>Copied</span>
+    </div>
+  </div>
+
+  <!-- Subtle Cursor Ring (desktop fine-pointer enhancement) -->
+  <div class="cursor-ring" aria-hidden="true" data-cursor-ring></div>
+
+  <!-- Local GSAP + ScrollTrigger (zero CDN dependency) -->
+  <script src="./js/vendor/gsap.min.js" defer></script>
+  <script src="./js/vendor/ScrollTrigger.min.js" defer></script>
+
+  <!-- Modular ES6+ Application Entry -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

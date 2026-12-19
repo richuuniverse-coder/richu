@@ -1,0 +1,22 @@
+# Netlify / Cloudflare Pages clean-route rewrites for RICHU UNIVERSE
+/admin/dashboard/*        /admin/dashboard/index.html  200
+/admin/content            /admin/dashboard/index.html  200
+/admin/uploads            /admin/dashboard/index.html  200
+/admin/animations         /admin/dashboard/index.html  200
+/admin/websites           /admin/dashboard/index.html  200
+/admin/models             /admin/dashboard/index.html  200
+/admin/games              /admin/dashboard/index.html  200
+/admin/categories         /admin/dashboard/index.html  200
+/admin/comments           /admin/dashboard/index.html  200
+/admin/activity           /admin/dashboard/index.html  200
+/admin/homepage           /admin/dashboard/index.html  200
+/admin/featured           /admin/dashboard/index.html  200
+/admin/downloads          /admin/dashboard/index.html  200
+/admin/storage            /admin/dashboard/index.html  200
+/admin/settings           /admin/dashboard/index.html  200
+/admin/administrators     /admin/dashboard/index.html  200
+/admin/audit-logs         /admin/dashboard/index.html  200
+/admin/backup             /admin/dashboard/index.html  200
+/animations/detail.html   /animations/detail.html      200
+/animations/:slug         /animations/detail.html      200
+/*                        /404.html                    404

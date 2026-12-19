@@ -1,0 +1,429 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RICHU UNIVERSE — Where Creativity Has No Limits</title>
+  <meta name="description" content="RICHU UNIVERSE is a creative digital platform where you can explore stunning animations, discover beautiful websites, experience 3D creations, and play interactive browser games." />
+  <meta name="theme-color" content="#0B1020" />
+  <meta property="og:title" content="RICHU UNIVERSE — Where Creativity Has No Limits" />
+  <meta property="og:description" content="Explore animations, websites, 3D models, and interactive browser games inside one futuristic creative universe." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/images/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RICHU UNIVERSE — Where Creativity Has No Limits" />
+  <meta name="twitter:description" content="Explore. Create. Experience." />
+  <meta name="twitter:image" content="/assets/images/og-card.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('platform-theme');
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+        document.documentElement.classList.add('js-ready');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Unified RICHU UNIVERSE Design System -->
+  <link rel="stylesheet" href="/css/reset.css" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/typography.css" />
+  <link rel="stylesheet" href="/css/glassmorphism.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="stylesheet" href="/css/homepage.css" />
+  <link rel="stylesheet" href="/css/homepage-scenes.css" />
+  <link rel="stylesheet" href="/css/homepage-effects.css" />
+  <link rel="stylesheet" href="/css/homepage-responsive.css" />
+  <link rel="stylesheet" href="/css/richu-final.css" />
+</head>
+<body>
+  <a class="skip-link" href="#scene-awakening">Skip to content</a>
+  <div class="scroll-hairline" aria-hidden="true"></div>
+  <div class="world-fallback" aria-hidden="true"></div>
+  <canvas id="world-canvas" aria-hidden="true"></canvas>
+  <div class="world-vignette" aria-hidden="true"></div>
+
+  <!-- Floating Glass Navigation (Public links only — ZERO admin/signup links) -->
+  <header class="home-header">
+    <nav class="glass-navigation home-nav" aria-label="Primary navigation">
+      <a href="/" class="brand-lockup" aria-label="RICHU UNIVERSE home">
+        <img src="/assets/images/logo-icon.svg" alt="" class="ru-logo-icon" />
+        <span class="brand-wordmark" data-brand="name">RICHU UNIVERSE</span>
+      </a>
+
+      <ul class="home-nav__links" role="list">
+        <li><a class="home-nav__link is-active" href="/">Home</a></li>
+        <li><a class="home-nav__link" href="/explore/">Explore</a></li>
+        <li><a class="home-nav__link" href="/animations/">Animations</a></li>
+        <li><a class="home-nav__link" href="/websites/">Websites</a></li>
+        <li><a class="home-nav__link" href="/3d-models/">3D Models</a></li>
+        <li><a class="home-nav__link" href="/games/">Web Games</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="glass-button glass-button--icon theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
+          <span class="theme-icon-wrap" aria-hidden="true">
+            <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+            <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.55 1.55M17.55 17.55l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.55-1.55M17.55 6.45l1.55-1.55"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="glass-button glass-button--icon mobile-menu-btn" data-mobile-menu-open aria-label="Open navigation menu" aria-expanded="false" aria-controls="home-mobile-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Accessible Mobile Navigation Drawer -->
+  <div id="home-mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" hidden>
+    <button type="button" class="glass-button glass-button--icon mobile-drawer__close" data-mobile-menu-close aria-label="Close navigation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <a class="mobile-drawer__link" href="/" data-home-mobile-link>Home</a>
+    <a class="mobile-drawer__link" href="/explore/" data-home-mobile-link>Explore</a>
+    <a class="mobile-drawer__link" href="/animations/" data-home-mobile-link>Animations</a>
+    <a class="mobile-drawer__link" href="/websites/" data-home-mobile-link>Websites</a>
+    <a class="mobile-drawer__link" href="/3d-models/" data-home-mobile-link>3D Models</a>
+    <a class="mobile-drawer__link" href="/games/" data-home-mobile-link>Web Games</a>
+  </div>
+
+  <!-- Main Experience -->
+  <main class="home-main">
+
+    <!-- ==================================================================
+         HERO — Immediate Introduction & Direct Category Access
+         ================================================================== -->
+    <section id="scene-awakening" class="ru-hero container" aria-label="Welcome to RICHU UNIVERSE">
+      <div class="scene__scrim" aria-hidden="true"></div>
+
+      <div class="ru-hero__grid">
+        <div class="ru-hero__copy">
+          <div class="hero__badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="type-micro">RICHU UNIVERSE · WHERE CREATIVITY HAS NO LIMITS</span>
+          </div>
+
+          <h1 class="ru-hero__title">
+            ENTER A WORLD OF <span class="ru-gradient-text">DIGITAL CREATIVITY.</span>
+          </h1>
+
+          <p class="type-body-lg ru-hero__desc">
+            RICHU UNIVERSE is a creative digital platform where you can explore stunning animations, discover beautiful websites, experience 3D creations, and play interactive browser games—all in one universe.
+          </p>
+
+          <p class="type-micro" style="color:#54D6E8;letter-spacing:0.18em;">
+            Explore. Discover. Experience.
+          </p>
+
+          <!-- Direct Category Buttons (Immediately Visible & Tappable) -->
+          <div class="ru-hero-cats" aria-label="Direct category shortcuts">
+            <a href="/animations/" class="ru-hero-cat-btn ru-hero-cat-btn--primary">
+              <span>Explore Animations</span><span aria-hidden="true">→</span>
+            </a>
+            <a href="/websites/" class="ru-hero-cat-btn">
+              <span>Explore Websites</span><span class="type-micro" style="color:var(--text-muted);font-size:0.62rem;">Soon</span>
+            </a>
+            <a href="/3d-models/" class="ru-hero-cat-btn">
+              <span>Explore 3D Models</span><span class="type-micro" style="color:#54D6E8;font-size:0.62rem;">Preview</span>
+            </a>
+            <a href="/games/" class="ru-hero-cat-btn">
+              <span>Explore Web Games</span><span class="type-micro" style="color:var(--text-muted);font-size:0.62rem;">Soon</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Composed 4-Category Visual Preview Mosaic -->
+        <div class="ru-universe-mosaic" aria-label="Preview of the four creative categories">
+          <a href="/animations/" class="ru-mosaic-tile">
+            <div class="ru-mosaic-tile__stage" aria-hidden="true">
+              <div class="art-animations">
+                <div class="art-animations__ring"></div>
+                <div class="art-animations__ring art-animations__ring--b"></div>
+                <div class="art-animations__orb"></div>
+              </div>
+            </div>
+            <div class="ru-mosaic-tile__label"><span>Animations</span><span class="ru-mosaic-tile__tag">Live</span></div>
+          </a>
+
+          <a href="/websites/" class="ru-mosaic-tile">
+            <div class="ru-mosaic-tile__stage" aria-hidden="true">
+              <div class="art-websites">
+                <div class="art-websites__back"></div>
+                <div class="art-websites__win">
+                  <div class="art-websites__dots"><span></span><span></span><span></span></div>
+                  <div class="art-websites__grid"><div class="art-websites__hero"></div><div class="art-websites__bars"><span></span><span></span><span></span></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="ru-mosaic-tile__label"><span>Websites</span><span class="ru-mosaic-tile__tag">Preview</span></div>
+          </a>
+
+          <a href="/3d-models/" class="ru-mosaic-tile">
+            <div class="ru-mosaic-tile__stage" aria-hidden="true">
+              <div class="art-models">
+                <div class="art-cube">
+                  <div class="art-cube__core"></div>
+                  <div class="art-cube__face art-cube__face--front"></div>
+                  <div class="art-cube__face art-cube__face--back"></div>
+                  <div class="art-cube__face art-cube__face--right"></div>
+                  <div class="art-cube__face art-cube__face--left"></div>
+                  <div class="art-cube__face art-cube__face--top"></div>
+                  <div class="art-cube__face art-cube__face--bottom"></div>
+                </div>
+              </div>
+            </div>
+            <div class="ru-mosaic-tile__label"><span>3D Models</span><span class="ru-mosaic-tile__tag">3D</span></div>
+          </a>
+
+          <a href="/games/" class="ru-mosaic-tile">
+            <div class="ru-mosaic-tile__stage" aria-hidden="true">
+              <div class="art-games">
+                <span class="art-games__plat art-games__plat--1"></span>
+                <span class="art-games__plat art-games__plat--2"></span>
+                <span class="art-games__plat art-games__plat--3"></span>
+                <span class="art-games__player"></span>
+              </div>
+            </div>
+            <div class="ru-mosaic-tile__label"><span>Web Games</span><span class="ru-mosaic-tile__tag">Preview</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 02 — WHAT CAN YOU EXPLORE?
+         ================================================================== -->
+    <section id="scene-explore" class="section container" aria-labelledby="explore-heading">
+      <div class="scene__scrim" aria-hidden="true"></div>
+
+      <div class="section-header" data-scene-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span class="type-micro">Explore the Universe</span>
+        </div>
+        <h2 id="explore-heading" class="type-display-lg">WHAT CAN YOU <span class="ru-gradient-text">EXPLORE?</span></h2>
+        <p class="type-body-lg">Four creative worlds. One place to discover them.</p>
+      </div>
+
+      <div class="ru-explore-grid" data-scene-reveal>
+        <article class="ru-cat-card" data-spotlight>
+          <div class="ru-cat-card__art" aria-hidden="true">
+            <div class="art-animations" style="transform:scale(.72);">
+              <div class="art-animations__ring"></div>
+              <div class="art-animations__ring art-animations__ring--b"></div>
+              <div class="art-animations__orb"></div>
+            </div>
+          </div>
+          <span class="type-micro" style="color:#54D6E8;">01 · Available Now</span>
+          <h3 class="type-h3">ANIMATIONS</h3>
+          <p class="type-body-sm">Discover creative CSS effects, JavaScript interactions, 3D experiences, particles, typography, buttons, backgrounds, and more.</p>
+          <a href="/animations/" class="glass-button glass-button--primary ru-cat-card__cta">EXPLORE ANIMATIONS</a>
+        </article>
+
+        <article class="ru-cat-card" data-spotlight>
+          <div class="ru-cat-card__art" aria-hidden="true">
+            <div class="art-websites" style="transform:scale(.72);">
+              <div class="art-websites__back"></div>
+              <div class="art-websites__win">
+                <div class="art-websites__dots"><span></span><span></span><span></span></div>
+                <div class="art-websites__grid"><div class="art-websites__hero"></div><div class="art-websites__bars"><span></span><span></span><span></span></div></div>
+              </div>
+            </div>
+          </div>
+          <span class="type-micro">02 · Coming Soon</span>
+          <h3 class="type-h3">WEBSITES</h3>
+          <p class="type-body-sm">Explore creative web designs, interactive interfaces, unique layouts, and inspiring digital experiences.</p>
+          <a href="/websites/" class="glass-button ru-cat-card__cta">EXPLORE WEBSITES</a>
+        </article>
+
+        <article class="ru-cat-card" data-spotlight>
+          <div class="ru-cat-card__art" aria-hidden="true">
+            <div class="art-models" style="transform:scale(.78);">
+              <div class="art-cube">
+                <div class="art-cube__core"></div>
+                <div class="art-cube__face art-cube__face--front"></div>
+                <div class="art-cube__face art-cube__face--back"></div>
+                <div class="art-cube__face art-cube__face--right"></div>
+                <div class="art-cube__face art-cube__face--left"></div>
+                <div class="art-cube__face art-cube__face--top"></div>
+                <div class="art-cube__face art-cube__face--bottom"></div>
+              </div>
+            </div>
+          </div>
+          <span class="type-micro" style="color:#967CFF;">03 · Viewer Ready</span>
+          <h3 class="type-h3">3D MODELS</h3>
+          <p class="type-body-sm">Discover digital characters, objects, environments, and detailed 3D creations.</p>
+          <a href="/3d-models/" class="glass-button ru-cat-card__cta">EXPLORE 3D MODELS</a>
+        </article>
+
+        <article class="ru-cat-card" data-spotlight>
+          <div class="ru-cat-card__art" aria-hidden="true">
+            <div class="art-games" style="transform:scale(.74);">
+              <span class="art-games__plat art-games__plat--1"></span>
+              <span class="art-games__plat art-games__plat--2"></span>
+              <span class="art-games__plat art-games__plat--3"></span>
+              <span class="art-games__player"></span>
+            </div>
+          </div>
+          <span class="type-micro">04 · Coming Soon</span>
+          <h3 class="type-h3">WEB GAMES</h3>
+          <p class="type-body-sm">Enter interactive browser games, experiments, and creative gameplay experiences.</p>
+          <a href="/games/" class="glass-button ru-cat-card__cta">EXPLORE GAMES</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 03 — COMMUNITY (Configurable Social Links)
+         ================================================================== -->
+    <section id="scene-community" class="scene scene-community container" aria-labelledby="community-heading">
+      <div class="scene__scrim" aria-hidden="true"></div>
+
+      <div class="community-wrap">
+        <div class="community-header" data-scene-reveal>
+          <div class="eyebrow">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span class="type-micro">Community</span>
+          </div>
+          <h2 id="community-heading" class="type-display-lg">BE PART OF THE CREATIVE JOURNEY.</h2>
+          <p class="type-body-lg">Follow along as we create animations, experiments, websites, and interactive digital experiences.</p>
+        </div>
+
+        <div class="social-grid" data-scene-reveal>
+          <article class="glass-panel social-card social-card--youtube" data-social-card="youtube" data-spotlight>
+            <div class="social-card__head">
+              <div class="social-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.7 4.7 12 4.7 12 4.7s-6.7 0-8.5.5a2.8 2.8 0 0 0-2 2C1 9 1 12 1 12s0 3 .5 4.8a2.8 2.8 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.8 2.8 0 0 0 2-2C23 15 23 12 23 12s0-3-.5-4.8zM9.8 15.2V8.8l5.6 3.2-5.6 3.2z"/></svg>
+              </div>
+              <span class="type-caption" data-social-handle>Link pending setup</span>
+            </div>
+            <div>
+              <h3 class="type-h3" data-social-title>FOLLOW THE CREATION</h3>
+              <p class="type-body-sm" style="margin-top:0.45rem;" data-social-desc>Watch our latest creations, experiments and coding journeys.</p>
+            </div>
+            <a class="glass-button social-card__cta" data-social-cta aria-disabled="true">
+              <span data-social-cta-label>YOUTUBE CHANNEL</span>
+            </a>
+          </article>
+
+          <article class="glass-panel social-card social-card--instagram" data-social-card="instagram" data-spotlight>
+            <div class="social-card__head">
+              <div class="social-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <span class="type-caption" data-social-handle>Link pending setup</span>
+            </div>
+            <div>
+              <h3 class="type-h3" data-social-title>EXPLORE THE VISUALS</h3>
+              <p class="type-body-sm" style="margin-top:0.45rem;" data-social-desc>Discover satisfying animations, creative experiments and behind-the-scenes moments.</p>
+            </div>
+            <a class="glass-button social-card__cta" data-social-cta aria-disabled="true">
+              <span data-social-cta-label>INSTAGRAM PROFILE</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 04 — FINAL PORTAL CALL TO ACTION
+         ================================================================== -->
+    <section id="scene-portal" class="scene scene-portal container" aria-labelledby="portal-heading">
+      <div class="portal-scrim" aria-hidden="true"></div>
+
+      <div class="portal-content" data-scene-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span class="type-micro">DISCOVER CREATIVITY</span>
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+        </div>
+        <h2 id="portal-heading" class="type-display-lg portal-title">
+          YOUR CREATIVE JOURNEY <span class="ru-gradient-text">STARTS HERE.</span>
+        </h2>
+        <p class="type-body-lg">Step inside the universe dashboard and start exploring.</p>
+        <div class="portal-actions">
+          <button type="button" class="glass-button glass-button--primary portal-continue-btn" data-portal-continue data-magnetic aria-busy="false">
+            EXPLORE UNIVERSE →
+          </button>
+          <button type="button" class="portal-replay-link" data-scroll-to="scene-awakening">
+            ↑ BACK TO TOP
+          </button>
+          <p class="portal-error" data-portal-error role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Complete Branded Footer (Zero Admin Links) -->
+  <footer class="ru-footer">
+    <div class="container">
+      <div class="ru-footer__grid">
+        <div class="ru-footer__col">
+          <img src="/assets/images/logo-horizontal.svg" alt="RICHU UNIVERSE" class="ru-logo-img" style="margin-bottom:0.85rem;" />
+          <p class="type-body-sm" style="max-width:34ch;">Where creativity has no limits. Explore animations, websites, 3D models, and interactive web experiences.</p>
+        </div>
+
+        <div class="ru-footer__col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/explore/">Dashboard</a></li>
+            <li><a href="/favorites/">Favorites</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </div>
+
+        <div class="ru-footer__col">
+          <h3>Categories</h3>
+          <ul>
+            <li><a href="/animations/">Animations</a></li>
+            <li><a href="/websites/">Websites</a></li>
+            <li><a href="/3d-models/">3D Models</a></li>
+            <li><a href="/games/">Web Games</a></li>
+          </ul>
+        </div>
+
+        <div class="ru-footer__col">
+          <h3>Connect &amp; Legal</h3>
+          <ul>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/design-system.html">Design Tokens</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ru-footer__bottom">
+        <span>&copy; <span data-brand="year">2026</span> RICHU UNIVERSE. All rights reserved.</span>
+        <span>Explore. Create. Experience.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="transition-overlay" data-transition-overlay role="status" aria-live="polite" hidden>
+    <div class="transition-overlay__inner">
+      <div class="portal-spinner" aria-hidden="true"></div>
+      <span class="type-micro">Entering Universe</span>
+      <p class="type-body-lg text-primary" data-transition-status>Opening dashboard...</p>
+    </div>
+  </div>
+
+  <script src="/js/vendor/gsap.min.js" defer></script>
+  <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="/js/pages/home.js"></script>
+</body>
+</html>

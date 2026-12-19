@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-DOMAIN.EXAMPLE/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.EXAMPLE/explore/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.EXAMPLE/animations/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.EXAMPLE/websites/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.EXAMPLE/3d-models/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.EXAMPLE/games/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.EXAMPLE/about/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.EXAMPLE/contact/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.EXAMPLE/privacy/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.EXAMPLE/terms/</loc></url>
+</urlset>

@@ -1,0 +1,23 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/admin/(dashboard|content|uploads|animations|websites|models|games|categories|comments|activity|homepage|featured|downloads|storage|settings|administrators|audit-logs|backup)(/.*)?",
+      "destination": "/admin/dashboard/index.html"
+    },
+    {
+      "source": "/animations/:slug((?!detail\\.html$).*)",
+      "destination": "/animations/detail.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

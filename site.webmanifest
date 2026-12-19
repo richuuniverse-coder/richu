@@ -1,0 +1,17 @@
+{
+  "name": "RICHU UNIVERSE",
+  "short_name": "RICHU",
+  "description": "Where Creativity Has No Limits. Explore animations, websites, 3D creations, and interactive web games.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1020",
+  "theme_color": "#0B1020",
+  "icons": [
+    {
+      "src": "/assets/images/logo-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
